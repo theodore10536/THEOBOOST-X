@@ -45,10 +45,10 @@ def set_profile(value):
 def snapshot():
     vm=psutil.virtual_memory(); swap=psutil.swap_memory()
     try: freq=psutil.cpu_freq()
-    except (OSError,NotImplementedError,AttributeError): freq=None
+    except (OSError, NotImplementedError, AttributeError, psutil.Error, RuntimeError): freq=None
     root=Path.home().anchor or '/'; disk=psutil.disk_usage(root)
     try: battery=psutil.sensors_battery()
-    except (OSError,NotImplementedError,AttributeError): battery=None
+    except (OSError, NotImplementedError, AttributeError, psutil.Error, RuntimeError): battery=None
     return {'cpu':psutil.cpu_percent(), 'ram':vm.percent,'swap':swap.percent,'available':vm.available/1024**3,'total':vm.total/1024**3,'freq':freq.current/1000 if freq else None,'disk':disk.free/1024**3,'battery':battery.percent if battery else None,'plugged':battery.power_plugged if battery else None}
 
 def scan():
